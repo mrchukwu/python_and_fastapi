@@ -1,8 +1,9 @@
+from datetime import datetime
 from random import randint
 
 from pydantic import BaseModel, Field
 
-from app.enum import ShipmentStatus
+from app.database.enum import ShipmentStatus
 
 
 def random_destination():
@@ -22,6 +23,7 @@ class BaseShipment(BaseModel):
 
 class ShipmentRead(BaseShipment):
     status: ShipmentStatus
+    estimated_delivery: datetime
 
 
 class ShipmentCreate(BaseShipment):
@@ -33,3 +35,4 @@ class ShipmentUpdate(BaseModel):
     weight: float | None = Field(default=None)
     destination: int | None = Field(default=None)
     status: ShipmentStatus = Field(default=None)
+    estimated_delivery: datetime | None = Field(default=None)
